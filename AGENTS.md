@@ -40,6 +40,6 @@ Match docs/reference.png for the header layout and typography. Keep the navigati
 
 The sticky header blends into the hero at the top and gains an ivory background on scroll. The navigation monogram uses CSS shapes. The header height in app/globals.css sets the clearance for section anchors and the sticky Experience heading. Keep Work, About and Blog on one row. Shared body, control and story sizes live in app/page.module.css.
 
-The header logo uses a 3.75cqw monogram above 720px. Preserve the diagonal gap in the left stroke of the M from docs/reference.png. The blog notes are drafts. Treat separate About and Blog pages as future possibilities pending direction.
+The header logo uses a 3.75cqw monogram above 720px. Preserve the diagonal gap in the left stroke of the M from docs/reference.png. Blog shows the latest note beside four recent posts on desktop and stacks them on smaller screens. View all posts expands the list inline. The first two notes are drafts and the remaining five are demo content. Treat separate About and Blog pages as future possibilities pending direction.
 
 Check desktop and mobile at 1366px and 390px, plus a tablet width. Verify readable text, no page overflow and anchor navigation. For skills changes, check long labels at both curve edges, seamless looping, pause and resume, and reduced motion. Update this handoff when a design decision or project status changes.
