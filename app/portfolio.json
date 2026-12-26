@@ -1,0 +1,69 @@
+{
+  "name": "Mohammad Iqbal",
+  "title": "Full Stack Developer | MERN | ReactJS | NodeJS | Strapi",
+  "location": "Prayagraj, Uttar Pradesh",
+  "phone": "9354760526",
+  "email": "iqbal240456@gmail.com",
+  "linkedin": "linkedin.com/in/iqbal786",
+  "github": "github.com/Iqbal0786",
+  "summary": "Full Stack Developer with 3+ years of experience building scalable, SEO-friendly MERN web applications, specializing in frontend development with React.js, Next.js, and TypeScript. Skilled in performance optimization, REST API design, and Strapi CMS, with backend experience in Node.js, Express.js, and MongoDB.",
+  "skills": {
+    "Programming": "JavaScript (ES6+), TypeScript, HTML5, CSS3, SQL",
+    "Frontend": "React.js, Next.js (SSR, SSG), Redux Toolkit, React Query, Context API, Tailwind CSS, Bootstrap, Responsive Design, Web Performance Optimization",
+    "Backend": "Node.js, Express.js, REST APIs, JWT Authentication, Strapi (Headless CMS)",
+    "Databases & ORM": "MongoDB, MySQL, Mongoose, Prisma",
+    "Cloud & DevOps": "AWS (EC2, S3), Docker, Docker Compose, Ubuntu",
+    "Tools": "Git, GitHub, Postman, Chrome DevTools, Vite, VS Code, Agile/Scrum"
+  },
+  "experience": [
+    {
+      "company": "CodeVyasa",
+      "city": "Noida",
+      "role": "Software Engineer II",
+      "dates": "Feb 2026 – May 2026",
+      "details": [
+        "Built a reusable Strapi page structure for multiple insurance products using Dynamic Zones, Components and Collection Types.",
+        "Designed content models so editors could publish SEO-friendly pages without frontend developer support.",
+        "Took a CKEditor 5 proof of concept for complex comparison tables to production and built Blog and FAQ modules."
+      ]
+    },
+    {
+      "company": "TheWebpatriot",
+      "city": "Ahmedabad",
+      "role": "Full Stack Developer",
+      "dates": "Nov 2022 – Nov 2025",
+      "details": [
+        "Achieved Lighthouse performance scores of 90+ on desktop and 85–90 on mobile for the company website with SSR, SSG, code splitting, dynamic imports and lazy loading.",
+        "Implemented Redis caching for Strapi REST APIs, cutting response time from 1 second to under 500 milliseconds.",
+        "Delivered phase two of an affiliate e-commerce platform, building a MERN admin dashboard, integrating REST APIs and charts, and resolving frontend and production API issues.",
+        "Reduced data transfer by configuring Gzip for Strapi REST responses through the existing compression plugin.",
+        "Developed and deployed an internal MERN application on AWS EC2 with S3 file storage and Docker containers."
+      ]
+    },
+    {
+      "company": "Masai School",
+      "city": "Bengaluru",
+      "role": "MERN Stack Trainee",
+      "dates": "Oct 2021 – May 2022",
+      "details": [
+        "Completed seven to eight months of MERN training and built team and solo projects with React, Node.js, Express and MongoDB.",
+        "Collaborated on project delivery and studied frontend and backend development, data structures and performance optimization."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "TheWebpatriot Website Revamp",
+      "desktopScore": "90+",
+      "summary": "I redesigned and rebuilt the company website, moving it from WordPress to a responsive Next.js frontend with Strapi for content management.",
+      "details": "I tested the frontend and backend and used static generation, server rendering, code splitting and dynamic imports. The site scored 90+ on desktop and 85–90 on mobile in Lighthouse performance tests.",
+      "stack": "Next.js, TypeScript, Bootstrap, Redux, React Query, Context API, SSG, SSR, Strapi CMS, MySQL"
+    },
+    {
+      "title": "Online Assessment Platform",
+      "summary": "I built a timed assessment platform where admins invite candidates by email and candidates can resume a session without losing their answers.",
+      "details": "I handled system design, development, testing, deployment and production release. The platform includes a role-based admin dashboard and supports multiple-choice questions, written responses and document uploads.",
+      "stack": "Next.js, TypeScript, Tailwind CSS, Redux, React Query, MongoDB, Mongoose, JWT, custom middleware hooks"
+    }
+  ]
+}
