@@ -211,51 +211,57 @@ button.button span::after {
   line-height: 1.55;
   color: #51483f;
 }
-.projects, .notes {
+.workIntro { margin-bottom: clamp(2rem, 4cqw, 4rem); }
+.workIntro h2 { margin-bottom: .2em; }
+.workIntro p {
+  max-width: 56ch;
+  font-size: clamp(1.125rem, 1.65cqw, 1.75rem);
+  text-wrap: balance;
+}
+.notes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4cqw;
 }
 .projects article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3cqw;
+  padding: clamp(1rem, 2.5cqw, 2.75rem);
+  background: #fffaf1;
+  border: 1.5px solid var(--ink);
+  border-radius: 1.5rem;
+  box-shadow: 0 4px var(--orange), 0 7px var(--ink);
+}
+.projects article + article {
+  margin-top: max(2.5rem, 4cqw);
+}
+.visual {
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+.story h3 { margin-top: 0; text-wrap: balance; }
+.story p + p { margin-top: .75em; }
+.story .button { width: fit-content; }
+.story .button span::before { transform: rotate(-135deg); }
+.story .metrics { margin-bottom: .6em; color: #a83600; }
+.section .story .technologies {
   display: flex;
-  flex-direction: column;
-  container-type: inline-size;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: 0;
+  margin: 1.4rem 0;
+  list-style: none;
+  font-size: clamp(.875rem, 1.15cqw, 1rem);
+  font-weight: 600;
+  color: var(--ink);
 }
-.projects article > p { margin-bottom: 1.5rem; }
-.projects details { margin-top: auto; }
-.score, .timer {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  aspect-ratio: 1.8;
-  overflow: hidden;
-  font: bold max(.75rem, 3cqw)/1.2 Consolas, monospace;
-}
-.score { background: var(--orange); }
-.score strong {
-  font: 800 32cqw/.98 "Bricolage Grotesque", sans-serif;
-  letter-spacing: -.055em;
-  padding-right: .055em;
-}
-.timer {
-  background: #191715;
-  color: var(--paper);
-}
-.timer span {
-  position: relative;
-  display: grid;
-  place-items: center;
-  font: italic 16cqw/1 "DM Serif Display", Georgia, serif;
-  letter-spacing: -.06em;
-}
-.timer span::before {
-  content: "";
-  position: absolute;
-  width: 52cqw;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: repeating-conic-gradient(var(--orange) 0 1deg, transparent 1deg 6deg);
-  mask: radial-gradient(transparent 61%, black 62%);
+.story .technologies li {
+  padding: .25em .8em;
+  border: 1px solid #a83600;
+  border-radius: 999px;
 }
 .aboutMark p, .caption {
   font: 600 var(--body-size)/1.4 Consolas, monospace;
@@ -328,8 +334,7 @@ button.button span::after {
 .section summary:hover { color: #a83600; }
 .section details p, .section ul { margin: 0 0 1.4rem; }
 .section ul { padding-left: 1.2em; }
-.section li + li { margin-top: .6em; }
-.projects summary { font-size: var(--control-size); }
+.section ul:not(.technologies) li + li { margin-top: .6em; }
 .career {
   display: grid;
   grid-template-columns: 40% 1fr;
@@ -359,10 +364,11 @@ button.button span::after {
 .timeline li:not(:last-child)::before {
   content: "";
   position: absolute;
-  left: 0;
+  left: -1px;
   top: .7em;
   height: 100%;
-  border-left: 1px solid var(--orange);
+  width: 2px;
+  background: var(--orange);
 }
 .timeline li::after {
   content: "";
@@ -375,6 +381,25 @@ button.button span::after {
   border-radius: 50%;
   background: var(--orange);
   box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--orange);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timeline li[data-progress] {
+    --track: color-mix(in srgb, var(--ink) 23%, var(--paper));
+  }
+  .timeline li[data-progress]:not(:last-child)::before {
+    background: linear-gradient(var(--orange), var(--orange)) top / 100% var(--progress) no-repeat var(--track);
+  }
+  .timeline li[data-progress]::after {
+    transition: scale .15s ease-out, background-color .15s ease-out, box-shadow .15s ease-out;
+  }
+  .timeline li[data-progress="pending"]::after {
+    background: var(--paper);
+    box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--track);
+  }
+  .timeline li[data-progress="active"]::after {
+    scale: 1.12;
+    box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--orange), 0 0 0 7px rgb(232 76 0 / 16%);
+  }
 }
 .timeline h3 {
   font-size: var(--story-size);
@@ -408,6 +433,12 @@ button.button span::after {
 .footer a:hover { text-decoration: underline; }
 .footer a:focus-visible { outline-color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero .art, .actions {
+    animation: settle .65s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .hero h1 { --offset: 12px; }
+  .hero .art { --offset: 24px; animation-delay: .08s; }
+  .actions { --offset: 8px; animation-delay: .15s; }
   .button, .contact { transition: transform .22s, box-shadow .22s, background-color .18s; }
   .button span::before, .contact span::before { transition: translate .22s; }
   a.button:is(:hover, :focus-visible) span::before { translate: 0 .14em; }
@@ -415,6 +446,29 @@ button.button span::after {
   .header nav a, .experienceLink {
     transition: background-color .2s, color .2s, border-color .2s, text-decoration-color .2s;
   }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wrap [data-reveal="entered"] {
+    animation:
+      revealOpacity .7s ease var(--reveal-delay, 0s) backwards,
+      revealPosition .8s cubic-bezier(.16, .84, .24, 1) var(--reveal-delay, 0s) backwards;
+  }
+
+  .wrap [data-reveal] + [data-reveal] { --reveal-delay: 90ms; }
+  .wrap [data-reveal] + [data-reveal] + [data-reveal] { --reveal-delay: 180ms; }
+}
+
+@keyframes revealOpacity {
+  from { opacity: 0; }
+}
+
+@keyframes revealPosition {
+  from { translate: 0 24px; }
+}
+
+@keyframes settle {
+  from { translate: 0 var(--offset); opacity: .75; }
+  to { translate: 0 0; opacity: 1; }
 }
 @media (max-width: 720px) {
   .logo span:last-child { display: none; }
@@ -430,7 +484,8 @@ button.button span::after {
   .art { position: static; display: block; width: 86%; margin: auto; }
   .rings span:nth-child(n) { border-radius: 50% 50% 0 0 / 45% 45% 0 0; }
   .rings span:last-child { border-width: 2.5px; }
-  .projects, .about, .notes, .career { grid-template-columns: 1fr; gap: 2rem; }
+  .projects article, .about, .notes, .career { grid-template-columns: 1fr; gap: 2rem; }
+  .projects article { gap: 1.25rem; padding-bottom: 1.5rem; }
   .aboutMark { width: min(100%, 25rem); margin: auto; aspect-ratio: 1.35; }
   .aboutMark .rings span { border-radius: 50% 50% 0 0 / 65% 65% 0 0; }
   .aboutMark h2 { font-size: min(12cqw, 3.5rem); }

@@ -1,5 +1,6 @@
 import Skills from "./skills";
 import Header from "./header";
+import ScrollReveals from "./scroll-reveals";
 import Arches from "./arches";
 import portfolio from "./portfolio.json";
 import styles from "./page.module.css";
@@ -19,6 +20,7 @@ export default function Home() {
   const email = process.env.CONTACT_EMAIL || portfolio.email;
   return (
     <main id="top" className={styles.wrap}>
+      <ScrollReveals />
       <Header>
         <a href="#top" className={styles.logo} aria-label="Mohammad Iqbal home">
           <span className={styles.monogram} aria-hidden="true" />
@@ -48,40 +50,47 @@ export default function Home() {
       </section>
 
       <section id="work" className={styles.section}>
-        <h2>Selected <em>work</em></h2>
+        <div className={styles.workIntro} data-reveal>
+          <h2>Selected <em>work</em></h2>
+          <p>I build clean, user-friendly interfaces and web applications that solve real problems.</p>
+        </div>
         <div className={styles.projects}>
           {portfolio.projects.map(project => (
-            <article key={project.title}>
-              {project.desktopScore ? (
-                <div className={styles.score}>
-                  <strong>{project.desktopScore}</strong>
-                  Desktop Lighthouse performance
-                </div>
-              ) : (
-                <div className={styles.timer} aria-hidden="true">
-                  <span>29:59</span>
-                </div>
-              )}
-              <h3>{project.title}</h3>
-              <p>{project.summary}</p>
-              <details>
-                <summary>Project details</summary>
+            <article data-reveal key={project.title}>
+              <img className={styles.visual} src={project.image} alt="" width="1254" height="627" loading="lazy" />
+              <div className={styles.story}>
+                <h3>{project.title}</h3>
+                {project.mobileScore && (
+                  <p className={styles.metrics}>
+                    Lighthouse · <strong>{project.desktopScore}</strong> desktop · <strong>{project.mobileScore}</strong> mobile
+                  </p>
+                )}
+                <p>{project.summary}</p>
                 <p>{project.details}</p>
-                <p><strong>Stack</strong> · {project.stack}</p>
-              </details>
+                <ul className={styles.technologies} aria-label="Core technologies" role="list">
+                  {project.technologies.map(technology => (
+                    <li key={technology}>{technology}</li>
+                  ))}
+                </ul>
+                {project.liveUrl && (
+                  <a className={styles.button} href={project.liveUrl} aria-label={`View live project: ${project.title}`}>
+                    View live project<span aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             </article>
           ))}
         </div>
       </section>
 
       <section id="about" className={styles.about} aria-labelledby="about-heading">
-        <div className={styles.aboutMark}>
+        <div data-reveal className={styles.aboutMark}>
           <Arches />
           <img src="/monogram.png" width="43" height="33" alt="" />
           <h2 id="about-heading">About <em>me</em></h2>
           <p>{portfolio.location}</p>
         </div>
-        <div className={styles.aboutCopy}>
+        <div data-reveal className={styles.aboutCopy}>
           <p className={styles.story}>
             I’m {portfolio.name}, a full-stack developer with a <em>frontend focus.</em>
           </p>
@@ -99,20 +108,22 @@ export default function Home() {
 
       <section id="experience" className={styles.career}>
         <div className={styles.careerIntro}>
-          <h2>Work <em>experience</em></h2>
+          <h2 data-reveal>Work <em>experience</em></h2>
           <button className={styles.cv} type="button" disabled>Download CV ↓</button>
         </div>
         <ol className={styles.timeline}>
           {portfolio.experience.map(job => (
             <li key={job.company}>
-              <p className={styles.caption}>{job.dates}</p>
-              <h3>{job.company}</h3>
-              <p className={styles.role}>{job.role} · {job.city}</p>
-              <p>{job.details[0]}</p>
-              <details>
-                <summary>More about this role</summary>
-                {job.details.slice(1).map(detail => <p key={detail}>{detail}</p>)}
-              </details>
+              <div data-reveal>
+                <p className={styles.caption}>{job.dates}</p>
+                <h3>{job.company}</h3>
+                <p className={styles.role}>{job.role} · {job.city}</p>
+                <p>{job.details[0]}</p>
+                <details>
+                  <summary>More about this role</summary>
+                  {job.details.slice(1).map(detail => <p key={detail}>{detail}</p>)}
+                </details>
+              </div>
             </li>
           ))}
         </ol>
@@ -121,10 +132,10 @@ export default function Home() {
       <Skills />
 
       <section id="blog" className={styles.section}>
-        <h2>Blog <em>notes</em></h2>
+        <h2 data-reveal>Blog <em>notes</em></h2>
         <div className={styles.notes}>
           {notes.map(note => (
-            <article key={note.title}>
+            <article data-reveal key={note.title}>
               <h3>{note.title}</h3>
               <p>{note.text}</p>
             </article>
@@ -133,9 +144,9 @@ export default function Home() {
       </section>
 
       <footer id="contact" className={styles.footer}>
-        <h2>Let’s <em>talk.</em></h2>
-        <a className={styles.email} href={"mailto:" + email}>{email} ↗</a>
-        <nav aria-label="Contact">
+        <h2 data-reveal>Let’s <em>talk.</em></h2>
+        <a data-reveal className={styles.email} href={"mailto:" + email}>{email} ↗</a>
+        <nav data-reveal aria-label="Contact">
           <a href={"https://" + portfolio.linkedin}>LinkedIn ↗</a>
           <a href={"https://" + portfolio.github}>GitHub ↗</a>
           <a href="#top">Back to top ↑</a>

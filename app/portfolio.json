@@ -54,16 +54,21 @@
   "projects": [
     {
       "title": "TheWebpatriot Website Revamp",
+      "image": "/webpatriot.webp",
+      "liveUrl": "https://thewebpatriot.com/",
       "desktopScore": "90+",
-      "summary": "I redesigned and rebuilt the company website, moving it from WordPress to a responsive Next.js frontend with Strapi for content management.",
-      "details": "I tested the frontend and backend and used static generation, server rendering, code splitting and dynamic imports. The site scored 90+ on desktop and 85–90 on mobile in Lighthouse performance tests.",
-      "stack": "Next.js, TypeScript, Bootstrap, Redux, React Query, Context API, SSG, SSR, Strapi CMS, MySQL"
+      "mobileScore": "85–90",
+      "technologies": ["Next.js", "TypeScript", "Strapi"],
+      "summary": "I migrated the company site from WordPress to Next.js, redesigned the responsive interface and built a Strapi backend for editors.",
+      "details": "I tested both layers and sped up page loads with static generation, server rendering and code splitting."
     },
     {
       "title": "Online Assessment Platform",
-      "summary": "I built a timed assessment platform where admins invite candidates by email and candidates can resume a session without losing their answers.",
-      "details": "I handled system design, development, testing, deployment and production release. The platform includes a role-based admin dashboard and supports multiple-choice questions, written responses and document uploads.",
-      "stack": "Next.js, TypeScript, Tailwind CSS, Redux, React Query, MongoDB, Mongoose, JWT, custom middleware hooks"
+      "image": "/assessment.webp",
+      "liveUrl": null,
+      "summary": "Candidates can resume a timed assessment without losing their answers. I built the platform independently, from system design to production release.",
+      "technologies": ["Next.js", "TypeScript", "MongoDB"],
+      "details": "Admins invite candidates by email from a role-based dashboard. Candidates can choose answers, write responses and upload documents."
     }
   ]
 }

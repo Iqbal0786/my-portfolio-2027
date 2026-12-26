@@ -2,6 +2,14 @@
 
 Read this file and inspect the live page before editing. This is a personal portfolio for clients and hiring teams. Show what Mohammad built, his role and the outcome. Prioritize responsive layouts, fast loading, SEO and smooth interactions.
 
+## Git workflow for every task
+
+- Start each feature, fix or other task on a new branch from local `main`. Check the working tree first and preserve unrelated changes. Run `git pull --ff-only origin main` on `main` before branching. If the remote is unavailable, work on the task branch and retry before merging.
+- Make and test changes on the task branch. Leave all edits unstaged and uncommitted unless Mohammad explicitly requests staging or a commit. Stage only the files he authorizes. Write commit subjects that describe the implemented feature or the specific bug fixed. Keep unrelated changes separate.
+- Share the preview, changes and test results with Mohammad for review. Stay on the task branch until he explicitly approves merging the reviewed changes. Approval to merge does not authorize staging or committing. Repeat review and obtain fresh approval after any changes to the reviewed work.
+- Only after final approval, switch back to `main` and run a fresh `git pull --ff-only origin main` immediately before merging the approved task branch locally.
+- Verify the merged result, then run another fresh `git pull --ff-only origin main` before `git push origin main`. If the pull updates the code, verify again. Resolve conflicts on the task branch and repeat the checks. If a required pull fails, pause the merge or push until it succeeds.
+
 ## Run locally
 
 - Node 22, npm, Next.js 16 App Router, React 19, TypeScript, CSS Modules and Motion. Use the versions in package-lock.json.
@@ -11,12 +19,18 @@ Read this file and inspect the live page before editing. This is a personal port
 
 ## Current implementation
 
+Below the fold, headings and content groups fade in and rise 24px once on entry. Adjacent items stagger by 90ms up to 180ms. Reduced motion and keyboard focus show content immediately.
+
+The Experience timeline fills down to 65% of the viewport height. Each dot activates as the line reaches it. The timeline retains its furthest progress until refresh. Reduced motion shows the completed timeline.
+
+The hero uses a one-time CSS entrance for the headline, artwork and actions. Respect reduced motion and keep the headline readable throughout.
+
 The homepage is the only route. Its order is Hero, Selected Work, About, Work Experience, Technical Skills, Blog and Contact. Navigation uses section anchors. Keep the existing order unless asked to change it.
 
 - app/page.tsx contains the homepage and two draft blog notes. app/portfolio.json holds the owner-supplied project, experience, skills and contact data. Use those facts for copy. Do not invent metrics, employers or project links. Education was explicitly removed.
 - app/globals.css and app/page.module.css define the warm ivory, near-black and burnt orange theme. Use Bricolage Grotesque for bold headlines and italic DM Serif Display for emphasis. Keep the existing layout and responsive sizing as the starting point.
 - [Hero layout reference](docs/reference.png). Use the current wording, “Full Stack Developer · From UI to API” and “I build web apps that feel fast from the first click.” The owner selected public/full-stack.webp for the hero. The reference predates the wording and artwork changes. app/arches.tsx handles the About ripple.
-- Selected Work covers TheWebpatriot and the Online Assessment Platform. About uses the CodeVyasa publishing example. The owner approved the current About section and deferred other concepts to a possible separate page.
+- Selected Work uses two full-width cards with illustrated placeholders above the stories on phones and to their left on wider screens. Each story shows the outcome, implementation and main technologies. View live project links use the project's liveUrl when available. About uses the CodeVyasa publishing example. The owner approved the current About section and deferred other concepts to a possible separate page.
 - [Skills reference](docs/marquee.png). app/skills.tsx and app/skills.module.css implement two continuous curved ribbons. Both travel at 36 px/s, pause on hover and resume in place. Preserve touch scrolling, keyboard controls, reduced motion and the shared curve geometry. The latest design uses orange line icons and black labels. app/skill-icon.tsx contains custom marks and uses public/skills for other icons.
 - Contact uses CONTACT_EMAIL when configured and falls back to the portfolio email. Both Download CV buttons are disabled until the owner supplies a link.
 

@@ -232,7 +232,7 @@ function Ribbon({ groups, index }: { groups: string[][][]; index: number }) {
 export default function Skills() {
   return (
     <section id="skills" className={styles.skills} aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Technical <em>skills</em></h2>
+      <h2 data-reveal id="skills-heading">Technical <em>skills</em></h2>
       {rows.map((groups, index) => <Ribbon key={index} groups={groups} index={index} />)}
     </section>
   );
