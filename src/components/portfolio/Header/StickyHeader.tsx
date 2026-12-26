@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import styles from "./page.module.css";
+import styles from "./Header.module.css";
 
-export default function Header({ children }: { children: ReactNode }) {
+export default function StickyHeader({ children }: { children: ReactNode }) {
   const header = useRef<HTMLElement>(null);
 
   useEffect(() => {

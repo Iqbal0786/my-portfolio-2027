@@ -1,0 +1,136 @@
+.blog { composes: section from "../Portfolio.module.css"; }
+.blog {
+  padding: clamp(1.5rem, 1.9cqw, 2rem) max(5%, (100% - 1168px) / 2) clamp(4rem, 9cqw, 8rem);
+}
+.blogIntro { margin-bottom: clamp(2.5rem, 4.7cqw, 4rem); }
+.blogLabel, .noteList h3, .noteMeta, .noteTopic, .readTime, .readNote, .cover span, .blogIntro button {
+  font: 600 .8125rem/1.5 Consolas, monospace;
+  letter-spacing: normal;
+}
+.blogLabel { display: block; margin-bottom: 1.35rem; color: #a83600; }
+.blog .blogIntro h2 {
+  font-size: clamp(2.25rem, 4.3cqw, 3.7rem);
+  margin-bottom: 1.3rem;
+}
+.blogIntro > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.blogIntro p { max-width: 578px; font-size: 1.0625rem; line-height: 1.6; }
+.blogIntro button {
+  background: none;
+  color: var(--ink);
+  border: 0;
+  padding: .75rem 0;
+  cursor: pointer;
+}
+.blogIntro button::after, .readNote::after, .blogGrid .noteList summary::after {
+  content: " \2192";
+  color: #a83600;
+}
+.blogIntro button:hover { color: #a83600; }
+.blogGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.059fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4.1cqw, 3.5rem);
+  align-items: start;
+}
+.blogGrid summary { display: grid; padding: 0; gap: 0; }
+.blogGrid details p { margin: 1rem 0; font-size: 1rem; }
+.blogGrid .latestNote {
+  background: #fffaf1;
+  border: 1px solid var(--rule);
+  border-radius: .875rem;
+  padding: 7px;
+}
+.latestNote summary::after, .latestNote[open] summary::after { content: none; }
+.cover { position: relative; }
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: .625rem;
+}
+.cover span {
+  position: absolute;
+  left: .625rem;
+  top: .625rem;
+  border-radius: .35rem;
+  background: var(--paper);
+  color: var(--ink);
+  padding: .2rem .55rem;
+}
+.latestNote summary > :not(.cover), .blogGrid .latestNote p { margin-inline: 1.125rem; }
+.noteMeta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.375rem;
+  color: #51483f;
+}
+.noteTopic { color: #a83600; }
+.noteMeta .noteTopic {
+  padding: .15rem .5rem;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+}
+.noteTitle {
+  font-size: clamp(1.25rem, 1.7cqw, 1.45rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.latestNote .noteTitle { font-size: clamp(1.5rem, 2.4cqw, 2rem); margin-top: .875rem; }
+.excerpt {
+  max-width: 46ch;
+  text-wrap: balance;
+  margin-top: .75rem;
+  color: #51483f;
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.readNote { margin-block: 1.5rem 1.125rem; }
+.noteList h3 { margin: 0 0 .75rem; }
+.noteList details:last-child { border-bottom: 1px solid var(--rule); }
+.noteList summary {
+  grid-template-columns: 19.5% 1fr auto auto;
+  gap: 1.25rem;
+  min-height: clamp(7rem, 10.15cqw, 8.6rem);
+  padding: 1rem .25rem;
+}
+.blogGrid .noteList details[open] summary::after, .latestNote[open] .readNote::after { content: " \2212"; }
+.readTime { color: #51483f; }
+.noteList summary::after { font-size: 1rem; }
+.archive { composes: noteList; grid-column: 1 / -1; }
+@media (max-width: 960px) {
+  .blogGrid { grid-template-columns: 1fr; }
+  .noteList summary { grid-template-columns: 1fr auto; gap: .75rem; }
+  .noteTitle { grid-column: 1; }
+  .readTime { grid-area: 1 / 2; }
+  .noteList summary::after { grid-area: 2 / 2; }
+  .blog { padding: .5rem 1.25rem 4rem; }
+  .blog .blogIntro h2 { font-size: clamp(2.25rem, 5cqw, 2.5rem); }
+  .blogGrid { gap: 2.25rem; }
+  .blogIntro { position: relative; }
+  .blogIntro button { position: absolute; top: -.75rem; right: 0; }
+  .blogLabel { margin-bottom: 1rem; }
+  .cover img { aspect-ratio: 16 / 9; }
+  .excerpt { font-size: .9375rem; }
+  .noteList summary { min-height: 5rem; padding-block: 1rem; gap: .375rem .75rem; }
+  .blog .blogIntro h2 { margin-bottom: 1rem; }
+  .blogIntro p { font-size: .9375rem; }
+  .blogIntro > div { gap: .25rem; }
+  .blogIntro { margin-bottom: 2.25rem; }
+  .blogIntro p { max-width: 54ch; }
+  .latestNote summary > :not(.cover), .blogGrid .latestNote p { margin-inline: .75rem; }
+  .noteMeta { margin-top: 1rem; }
+  .readNote { margin-block: 1.25rem 1rem; }
+}
+.blogGrid[data-expanded="false"] .archive { display: none; }

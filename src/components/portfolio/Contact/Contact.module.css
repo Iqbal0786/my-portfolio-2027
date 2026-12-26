@@ -1,0 +1,13 @@
+.footer { padding: clamp(3.5rem, 7cqw, 8rem) 4.25%; }
+.footer nav { display: flex; align-items: center; }
+.footer { background: var(--orange); font-weight: 700; padding-bottom: 2rem; }
+.footer h2 { font-size: 13cqw; margin-bottom: .2em; }
+.footer em { color: inherit; }
+.email { font-size: clamp(1.1rem, 4cqw, 4rem); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.footer nav { margin-top: 7cqw; padding-top: 1.6rem; gap: 1.4rem; border-top: 1px solid; flex-wrap: wrap; }
+.footer nav a:last-child { margin-left: auto; }
+.footer a:hover { text-decoration: underline; }
+.footer a:focus-visible { outline-color: var(--ink); }
+@media (max-width: 720px) {
+  .footer nav { gap: .9rem; font-size: var(--body-size); }
+}

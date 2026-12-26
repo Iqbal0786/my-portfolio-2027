@@ -1,25 +1,9 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import SkillIcon from "./skill-icon";
-import styles from "./skills.module.css";
-
-const rows = [
-  [
-    [["React", "react"], ["Next.js", "next"], ["TypeScript", "ts"]],
-    [["JavaScript", "javascript"], ["HTML5", "html5"], ["CSS3", "css3"]],
-    [["Redux Toolkit", "redux"], ["React Query", "reactquery"], ["Context API", "react"]],
-    [["Tailwind CSS", "tailwindcss"], ["Bootstrap", "bootstrap"], ["Vite", "vite"]],
-    [["GitHub", "github"], ["Postman", "postman"], ["Chrome DevTools", "googlechrome"]],
-  ],
-  [
-    [["MongoDB", "mongo"], ["Docker", "docker"], ["Node.js", "node"], ["Git", "git"]],
-    [["Express.js", "express"], ["REST APIs", "api"], ["JWT", "jsonwebtokens"], ["Strapi", "strapi"]],
-    [["MySQL", "mysql"], ["Mongoose", "mongo"], ["Prisma", "prisma"], ["SQL", "database"]],
-    [["AWS", "amazonwebservices"], ["EC2", "amazonec2"], ["S3", "amazons3"], ["Ubuntu", "ubuntu"]],
-    [["Docker Compose", "docker"], ["VS Code", "vscode"]],
-  ],
-];
+import type { Skill } from "@/content/skills";
+import SkillIcon from "./SkillIcon";
+import styles from "./Skills.module.css";
 
 // The same cubic curve drives the borders and the position of every label.
 const curves = [
@@ -27,7 +11,7 @@ const curves = [
   [0.29, -1.76, 1.72, -0.24],
 ];
 
-function Ribbon({ groups, index }: { groups: string[][][]; index: number }) {
+export default function Ribbon({ label, skills, index }: { label: string; skills: Skill[]; index: number }) {
   const track = useRef<HTMLDivElement>(null);
   const [a, b, c, d] = curves[index];
   const path = `M0 ${a * 100} C100 ${b * 100} 200 ${c * 100} 300 ${d * 100}`;
@@ -207,7 +191,7 @@ function Ribbon({ groups, index }: { groups: string[][][]; index: number }) {
         <path d={path} transform="translate(0 97)" />
       </svg>
       <div ref={track} className={styles.track} tabIndex={0} role="group"
-        aria-label={index === 0 ? "Frontend and tools" : "Backend and infrastructure"}
+        aria-label={label}
         onKeyDown={event => {
           if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
             event.preventDefault();
@@ -216,7 +200,7 @@ function Ribbon({ groups, index }: { groups: string[][][]; index: number }) {
         }}>
         {[0, 1, 2].map(copy => (
           <ul key={copy} className={styles.group} aria-hidden={copy !== 1}>
-            {groups.flat().map(([name, icon]) => (
+            {skills.map(([name, icon]) => (
               <li key={name}>
                 <SkillIcon name={icon} />
                 {name}
@@ -226,14 +210,5 @@ function Ribbon({ groups, index }: { groups: string[][][]; index: number }) {
         ))}
       </div>
     </div>
-  );
-}
-
-export default function Skills() {
-  return (
-    <section id="skills" className={styles.skills} aria-labelledby="skills-heading">
-      <h2 data-reveal id="skills-heading">Technical <em>skills</em></h2>
-      {rows.map((groups, index) => <Ribbon key={index} groups={groups} index={index} />)}
-    </section>
   );
 }

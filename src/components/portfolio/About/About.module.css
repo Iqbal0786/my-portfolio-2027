@@ -1,0 +1,83 @@
+.rings, .rings span { position: absolute; inset: 0; }
+.rings span {
+  border: max(1px, .1cqw) solid var(--orange);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 26cqw 26cqw 0 0;
+  transform-origin: bottom;
+}
+.rings span:nth-child(-n+3) { opacity: .45; }
+.rings span:nth-child(n+4) { border-radius: 50% 50% 0 0 / 20cqw 20cqw 0 0; }
+.rings span:last-child { border-width: .32cqw; border-radius: 50% 50% 0 0 / 17cqw 17cqw 0 0; }
+.aboutMark p {
+  font: 600 var(--body-size)/1.4 Consolas, monospace;
+  color: #ba3b00;
+}
+.about {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  gap: 6cqw;
+  padding: clamp(3.5rem, 7cqw, 8rem) 4.25%;
+  border-top: 1px solid var(--rule);
+}
+.aboutMark {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding-top: 7%;
+  text-align: center;
+  border-bottom: 1px solid var(--orange);
+}
+.aboutMark .rings span { border-radius: 50% 50% 0 0 / 48% 48% 0 0; }
+.aboutMark img {
+  width: min(14%, 43px);
+  height: auto;
+  mix-blend-mode: multiply;
+  margin-bottom: 5%;
+}
+.aboutMark h2 { font-size: clamp(2rem, 6cqw, 7rem); margin-bottom: .28em; }
+.aboutMark p { font-size: clamp(.8rem, 1.15cqw, 1.25rem); }
+.aboutCopy {
+  font-size: var(--body-size);
+  line-height: 1.55;
+  color: #51483f;
+}
+.aboutCopy p + p { margin-top: 1em; }
+.aboutCopy .story {
+  font-size: var(--story-size);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -.045em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.experienceLink {
+  border-bottom: 2px solid;
+  letter-spacing: -.025em;
+  display: inline-block;
+  margin-top: 1.5em;
+  font-weight: 700;
+  color: var(--ink);
+}
+.experienceLink:hover { color: #a83600; }
+@media (prefers-reduced-motion: no-preference) {
+  .experienceLink {
+    transition: background-color .2s, color .2s, border-color .2s, text-decoration-color .2s;
+  }
+}
+@media (max-width: 720px) {
+  .rings span:nth-child(n) { border-radius: 50% 50% 0 0 / 45% 45% 0 0; }
+  .rings span:last-child { border-width: 2.5px; }
+}
+@media (max-width: 720px) {
+  .aboutMark { width: min(100%, 25rem); margin: auto; aspect-ratio: 1.35; }
+  .aboutMark .rings span { border-radius: 50% 50% 0 0 / 65% 65% 0 0; }
+  .aboutMark h2 { font-size: min(12cqw, 3.5rem); }
+  .aboutMark img { width: min(11%, 43px); margin-bottom: 3%; }
+}
+@media (max-width: 720px) {
+  .about { grid-template-columns: 1fr; gap: 2rem; }
+}

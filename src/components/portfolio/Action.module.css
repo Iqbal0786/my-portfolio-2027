@@ -1,0 +1,64 @@
+.contact, .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 .9em;
+  font-size: clamp(.9375rem, 1.45cqw, 1.125rem);
+  font-weight: 650;
+  gap: .45em;
+  white-space: nowrap;
+  background: #fffaf1;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 2px #f36a14, 0 4px var(--ink);
+}
+.contact:is(:hover, :focus-visible), a.button:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  background: #fffdf8;
+  box-shadow: 0 3px #f36a14, 0 6px var(--ink);
+}
+.contact:active, a.button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px #f36a14, 0 2px var(--ink);
+}
+.contact span, .button span {
+  display: grid;
+  place-items: center;
+  color: #a83600;
+  flex: none;
+}
+.contact span::before, .button span::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  clip-path: polygon(44% 0, 56% 0, 56% 69%, 84% 41%, 93% 50%, 50% 93%, 7% 50%, 16% 41%, 44% 69%);
+}
+a.button { font-weight: 700; }
+button.button {
+  font-family: inherit;
+  color: var(--ink);
+  letter-spacing: -.025em;
+  cursor: not-allowed;
+}
+button.button span::before { height: .8em; }
+button.button span::after {
+  content: "";
+  width: 1em;
+  height: .25em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button, .contact { transition: transform .22s, box-shadow .22s, background-color .18s; }
+  .button span::before, .contact span::before { transition: translate .22s; }
+  a.button:is(:hover, :focus-visible) span::before { translate: 0 .14em; }
+  .contact:is(:hover, :focus-visible) span::before { translate: .12em -.12em; }
+}
+@media (max-width: 720px) {
+  .button { font-size: .875rem; padding: 0 .7em; gap: .35em; }
+}
+@media (max-width: 720px) {
+  .button span, .contact span { font-size: .85em; }
+}

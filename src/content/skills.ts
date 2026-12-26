@@ -1,0 +1,47 @@
+export type Skill = [label: string, icon: string];
+
+export const skillRows: { label: string; skills: Skill[] }[] = [
+  {
+    label: "Frontend and tools",
+    skills: [
+      ["React", "react"],
+      ["Next.js", "next"],
+      ["TypeScript", "ts"],
+      ["JavaScript", "javascript"],
+      ["HTML5", "html5"],
+      ["CSS3", "css3"],
+      ["Redux Toolkit", "redux"],
+      ["React Query", "reactquery"],
+      ["Context API", "react"],
+      ["Tailwind CSS", "tailwindcss"],
+      ["Bootstrap", "bootstrap"],
+      ["Vite", "vite"],
+      ["GitHub", "github"],
+      ["Postman", "postman"],
+      ["Chrome DevTools", "googlechrome"],
+    ],
+  },
+  {
+    label: "Backend and infrastructure",
+    skills: [
+      ["MongoDB", "mongo"],
+      ["Docker", "docker"],
+      ["Node.js", "node"],
+      ["Git", "git"],
+      ["Express.js", "express"],
+      ["REST APIs", "api"],
+      ["JWT", "jsonwebtokens"],
+      ["Strapi", "strapi"],
+      ["MySQL", "mysql"],
+      ["Mongoose", "mongo"],
+      ["Prisma", "prisma"],
+      ["SQL", "database"],
+      ["AWS", "amazonwebservices"],
+      ["EC2", "amazonec2"],
+      ["S3", "amazons3"],
+      ["Ubuntu", "ubuntu"],
+      ["Docker Compose", "docker"],
+      ["VS Code", "vscode"],
+    ],
+  },
+];

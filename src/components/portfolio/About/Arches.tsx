@@ -2,7 +2,7 @@
 
 import { animate } from "motion/mini";
 import { useEffect, useRef } from "react";
-import styles from "./page.module.css";
+import styles from "./About.module.css";
 
 export default function Arches() {
   const rings = useRef<HTMLDivElement>(null);

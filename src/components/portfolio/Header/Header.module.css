@@ -1,0 +1,84 @@
+.contact { composes: contact from "../Action.module.css"; }
+.header, .header nav, .logo {
+  display: flex;
+  align-items: center;
+}
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: var(--header-height);
+  padding: 0 2.25% 0 4.2%;
+  justify-content: space-between;
+  font-size: var(--control-size);
+  font-weight: 700;
+}
+.header[data-scrolled] {
+  background: var(--paper);
+  box-shadow: 0 1px var(--rule);
+}
+.logo {
+  gap: 1.55cqw;
+  font-size: clamp(1rem, 1.75cqw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+.monogram {
+  width: 3.75cqw;
+  aspect-ratio: 38 / 28;
+  display: flex;
+  justify-content: space-between;
+}
+.monogram::before, .monogram::after {
+  content: "";
+  background: #de4e09;
+}
+.monogram::before {
+  width: 76%;
+  clip-path: polygon(
+    0 0, 50% 50%, 100% 0, 100% 100%, 77% 100%, 77% 53%,
+    50% 81%, 0 30%, 0 39%, 23% 63%, 23% 100%, 0 100%
+  );
+}
+.monogram::after { width: 18%; }
+.logo span:last-child { padding-left: 1.25cqw; border-left: 1px solid #665e55; line-height: 1.4; }
+.header nav {
+  position: absolute;
+  left: 40.7%;
+  gap: 3.6cqw;
+}
+.header nav a {
+  padding-bottom: 2px;
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline transparent;
+  text-underline-offset: .35em;
+}
+.header nav a:is(:hover, :focus-visible) {
+  color: #a83600;
+  text-decoration-color: var(--orange);
+}
+.contact span::before { transform: rotate(-135deg); }
+.contact {
+  padding-inline: .7em;
+  font-size: clamp(.875rem, 1.25cqw, .9375rem);
+  letter-spacing: -.02em;
+  line-height: 1;
+  border-color: #a83600;
+}
+@media (max-width: 720px) {
+  .logo span:last-child { display: none; }
+  .header { padding: 0 3%; font-size: clamp(.875rem, 3.6vw, 1rem); }
+  .monogram { width: min(8vw, 2.5rem); }
+  .header nav { position: static; gap: 3vw; }
+  .contact { padding-inline: .4em; gap: .25em; }
+}
+@media (max-width: 400px) {
+  .header nav { gap: 2.5vw; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .header nav a {
+    transition: background-color .2s, color .2s, border-color .2s, text-decoration-color .2s;
+  }
+}

@@ -1,0 +1,69 @@
+.button { composes: button from "../Action.module.css"; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--header-height));
+  padding-top: var(--header-height);
+  min-height: 50cqw;
+  background: radial-gradient(ellipse at 46% 34%, #fff8ee88, transparent 70%);
+}
+.copy { margin: 4.3cqw 0 3.7cqw 4.25cqw; }
+.intro {
+  color: #d94200;
+  font: 600 1.9cqw/1.08 Consolas, monospace;
+  letter-spacing: -.01em;
+}
+.hero h1 {
+  margin: 2.55cqw 0 2.3cqw;
+  font-size: 6.85cqw;
+  font-weight: 800;
+  line-height: .88;
+  letter-spacing: -.052em;
+}
+.hero h1 span {
+  display: block;
+  white-space: nowrap;
+  transform: scaleX(.954);
+  transform-origin: left;
+}
+.hero em {
+  display: inline-block;
+  font-size: 1.16em;
+  transform: translateY(-.08em) scaleX(1.1);
+  transform-origin: left;
+  -webkit-text-stroke: .015em;
+  paint-order: stroke fill;
+}
+.actions { display: flex; flex-wrap: wrap; gap: max(12px, 1.4cqw); }
+.art {
+  position: absolute;
+  z-index: -1;
+  right: 3.8%;
+  bottom: 2%;
+  width: 43%;
+  height: auto;
+  mask-image: linear-gradient(transparent, black 6% 94%, transparent),
+    linear-gradient(90deg, transparent, black 6% 94%, transparent);
+  mask-composite: intersect;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero .art, .actions {
+    animation: settle .65s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .hero h1 { --offset: 12px; }
+  .hero .art { --offset: 24px; animation-delay: .08s; }
+  .actions { --offset: 8px; animation-delay: .15s; }
+}
+@keyframes settle {
+  from { translate: 0 var(--offset); opacity: .75; }
+  to { translate: 0 0; opacity: 1; }
+}
+@media (max-width: 720px) {
+  .copy { margin: 6vw 5% 7vw; }
+  .intro { font-size: clamp(.875rem, 3.7vw, 1rem); }
+  .hero h1 { font-size: 12.1vw; margin: 6vw 0 7vw; }
+}
+@media (max-width: 720px) {
+  .art { position: static; display: block; width: 86%; margin: auto; }
+}
